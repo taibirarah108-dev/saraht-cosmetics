@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARAH.T COSMETICS | Premium Hair Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --burgundy: #722F37;
+            --burgundy-dark: #5A2329;
+            --gold: #D4AF37;
+            --cream: #FAF7F2;
+            --pink: #F5E6E0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-burgundy { color: var(--burgundy); }
+        .bg-burgundy { background-color: var(--burgundy); }
+        .bg-burgundy-dark { background-color: var(--burgundy-dark); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #722F37 0%, #5A2329 50%, #3D181C 100%);
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(114, 47, 55, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(114, 47, 55, 0.4);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .page-transition {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .page-transition.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .benefit-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 50;
+        }
+        
+        .chat-window {
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .chat-window.open {
+            transform: scale(1);
+        }
+        
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+        
+        .marquee {
+            animation: marquee 30s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .ingredient-blob {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        .loader {
+            border-top-color: var(--burgundy);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 glass-nav border-b border-stone-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                    <span class="font-serif text-2xl font-bold text-burgundy tracking-wider">SARAH.T</span>
+                    <span class="ml-2 text-xs uppercase tracking-widest text-gray-600">Cosmetics</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showPage('home')" class="nav-link text-sm uppercase tracking-widest hover:text-burgundy transition-colors">Home</button>
+                    <button onclick="showPage('products')" class="nav-link text-sm uppercase tracking-widest hover:text-burgundy transition-colors">Products</button>
+                    <button onclick="showPage('benefits')" class="nav-link text-sm uppercase tracking-widest hover:text-burgundy transition-colors">Benefits</button>
+                    <button onclick="showPage('support')" class="nav-link text-sm uppercase tracking-widest hover:text-burgundy transition-colors">Support</button>
+                    <button onclick="showPage('about')" class="nav-link text-sm uppercase tracking-widest hover:text-burgundy transition-colors">About</button>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 hover:bg-stone-100 rounded-full transition-colors">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-burgundy"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-burgundy text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+                        <i data-lucide="menu" class="w-6 h-6 text-burgundy"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-200">
+            <div class="px-4 py-4 space-y-3">
+                <button onclick="showPage('home')" class="block w-full text-left py-2 text-sm uppercase tracking-widest">Home</button>
+                <button onclick="showPage('products')" class="block w-full text-left py-2 text-sm uppercase tracking-widest">Products</button>
+                <button onclick="showPage('benefits')" class="block w-full text-left py-2 text-sm uppercase tracking-widest">Benefits</button>
+                <button onclick="showPage('support')" class="block w-full text-left py-2 text-sm uppercase tracking-widest">Support</button>
+                <button onclick="showPage('about')" class="block w-full text-left py-2 text-sm uppercase tracking-widest">About</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl overflow-y-auto">
+        <div class="p-6 border-b border-stone-200 flex justify-between items-center">
+            <h2 class="font-serif text-2xl text-burgundy">Your Cart</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-stone-100 rounded-full">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="p-6 space-y-4">
+            <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 bg-white border-t border-stone-200">
+            <div class="flex justify-between mb-4 text-lg font-semibold">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="w-full btn-primary text-white py-4 rounded-full font-medium uppercase tracking-widest text-sm">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- PAGES -->
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page-section pt-20">
+        <!-- Hero -->
+        <section class="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+                <div class="absolute top-20 left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl floating-element"></div>
+                <div class="absolute bottom-20 right-20 w-96 h-96 bg-gold/10 rounded-full blur-3xl floating-element" style="animation-delay: -3s;"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white space-y-8">
+                    <div class="inline-block px-4 py-2 border border-white/30 rounded-full text-sm uppercase tracking-widest">
+                        New Collection 2026
+                    </div>
+                    <h1 class="font-serif text-5xl md:text-7xl leading-tight">
+                        Unlock Your <br>
+                        <span class="text-gold italic">Natural Beauty</span>
+                    </h1>
+                    <p class="text-lg text-white/80 max-w-lg leading-relaxed">
+                        Premium hair oil blends crafted with rare botanical extracts. 
+                        Transform your hair with the power of nature's finest ingredients.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="showPage('products')" class="bg-white text-burgundy px-8 py-4 rounded-full font-medium uppercase tracking-widest text-sm hover:bg-gold hover:text-white transition-all duration-300">
+                            Shop Now
+                        </button>
+                        <button onclick="showPage('benefits')" class="border border-white/50 text-white px-8 py-4 rounded-full font-medium uppercase tracking-widest text-sm hover:bg-white/10 transition-all duration-300">
+                            Discover Benefits
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 pt-8 border-t border-white/20">
+                        <div>
+                            <div class="text-3xl font-serif text-gold">50K+</div>
+                            <div class="text-sm text-white/60 uppercase tracking-wider">Happy Clients</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-serif text-gold">100%</div>
+                            <div class="text-sm text-white/60 uppercase tracking-wider">Natural</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-serif text-gold">4.9</div>
+                            <div class="text-sm text-white/60 uppercase tracking-wider">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="relative z-10 floating-element">
+                        <div class="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+                            <div class="aspect-square rounded-2xl bg-gradient-to-br from-amber-900/40 to-burgundy/40 flex items-center justify-center relative overflow-hidden">
+                                <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+                                <div class="text-center">
+                                    <div class="w-48 h-48 mx-auto bg-gradient-to-br from-amber-800 to-burgundy rounded-full shadow-2xl flex items-center justify-center mb-4 relative">
+                                        <div class="absolute inset-2 border border-gold/30 rounded-full"></div>
+                                        <i data-lucide="droplets" class="w-20 h-20 text-gold/80"></i>
+                                    </div>
+                                    <p class="text-white/60 text-sm uppercase tracking-widest">EASYPOUSS</p>
+                                    <p class="text-white font-serif text-xl">Huile Miraculeuse</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-gold/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FAF7F2] to-transparent"></div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="bg-burgundy text-white py-4 overflow-hidden">
+            <div class="marquee whitespace-nowrap flex">
+                <span class="mx-8 text-sm uppercase tracking-widest">Free Shipping Worldwide</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">100% Natural Ingredients</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">Cruelty Free</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">Dermatologically Tested</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">Free Shipping Worldwide</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">100% Natural Ingredients</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">Cruelty Free</span>
+                <span class="mx-8 text-gold">✦</span>
+                <span class="mx-8 text-sm uppercase tracking-widest">Dermatologically Tested</span>
+            </div>
+        </div>
+
+        <!-- Featured Benefits -->
+        <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl text-burgundy mb-4">Why Women Choose Us</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our signature hair oil blend delivers transformative results through the power of botanical science</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="benefit-card group p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-stone-100">
+                    <div class="benefit-icon w-16 h-16 bg-gradient-to-br from-burgundy to-burgundy-dark rounded-2xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="sparkles" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Deep Nourishment</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Penetrates hair shaft to repair damage from root to tip, restoring vitality to dry, brittle strands.</p>
+                </div>
+                
+                <div class="benefit-card group p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-stone-100">
+                    <div class="benefit-icon w-16 h-16 bg-gradient-to-br from-burgundy to-burgundy-dark rounded-2xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Accelerated Growth</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Stimulates follicles and improves circulation to promote faster, healthier hair growth naturally.</p>
+                </div>
+                
+                <div class="benefit-card group p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-stone-100">
+                    <div class="benefit-icon w-16 h-16 bg-gradient-to-br from-burgundy to-burgundy-dark rounded-2xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="shield" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Thermal Protection</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Creates a protective barrier against heat styling tools and environmental stressors up to 450°F.</p>
+                </div>
+                
+                <div class="benefit-card group p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-stone-100">
+                    <div class="benefit-icon w-16 h-16 bg-gradient-to-br from-burgundy to-burgundy-dark rounded-2xl flex items-center justify-center mb-6 text-white">
+                        <i data-lucide="sun" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Radiant Shine</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Enhances natural luster without weighing hair down, delivering a glossy, salon-fresh finish.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Product -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative">
+                        <div class="ingredient-blob absolute inset-0 bg-gradient-to-br from-pink-100 to-stone-100 -z-10"></div>
+                        <div class="relative z-10 p-12">
+                            <div class="aspect-[3/4] bg-gradient-to-br from-amber-900 via-burgundy to-burgundy-dark rounded-3xl shadow-2xl flex items-center justify-center relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,_rgba(212,175,55,0.3)_0%,_transparent_50%)]"></div>
+                                <div class="text-center text-white z-10 transform group-hover:scale-105 transition-transform duration-500">
+                                    <i data-lucide="droplet" class="w-32 h-32 mx-auto mb-6 text-gold/80"></i>
+                                    <h3 class="font-serif text-3xl mb-2">EASYPOUSS</h3>
+                                    <p class="text-white/80 uppercase tracking-widest text-sm">Miracle Hair Oil</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="inline-block px-4 py-2 bg-burgundy/10 text-burgundy rounded-full text-sm uppercase tracking-widest">
+                            Bestseller
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl text-gray-900">The Miracle Your Hair Deserves</h2>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Our signature EASYPOUSS blend combines rare argan oil, nourishing jojoba, 
+                            and strengthening castor oil with our proprietary botanical complex. 
+                            Designed specifically for women seeking transformative hair care.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                    <i data-lucide="check" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-gray-700">100% Pure & Natural Ingredients</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                    <i data-lucide="check" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-gray-700">Suitable for All Hair Types</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                    <i data-lucide="check" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-gray-700">No Sulfates, Parabens, or Silicones</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-6 pt-4">
+                            <div class="text-3xl font-serif text-burgundy">$49.00</div>
+                            <button onclick="addToCart('easypouss', 'EASYPOUSS Hair Oil', 49, '/api/placeholder/400/400')" class="btn-primary text-white px-8 py-4 rounded-full font-medium uppercase tracking-widest text-sm flex items-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 bg-gradient-to-b from-stone-50 to-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-serif text-4xl text-center text-burgundy mb-16">Loved by Thousands</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100">
+                        <div class="flex text-gold mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"After 3 weeks of using EASYPOUSS, my hair has never been softer. The growth is noticeable and my ends are finally healthy!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-burgundy/20 flex items-center justify-center text-burgundy font-semibold">S</div>
+                            <div>
+                                <div class="font-medium text-gray-900">Sarah M.</div>
+                                <div class="text-sm text-gray-500">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100">
+                        <div class="flex text-gold mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"I've tried countless hair oils but this one actually delivers. My hair is shinier, stronger, and I've seen significant growth."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-burgundy/20 flex items-center justify-center text-burgundy font-semibold">A</div>
+                            <div>
+                                <div class="font-medium text-gray-900">Amanda K.</div>
+                                <div class="text-sm text-gray-500">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100">
+                        <div class="flex text-gold mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic">"The Fix Me styling stick is perfect for flyaways and the oil smells divine. My daily hair routine is transformed!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-burgundy/20 flex items-center justify-center text-burgundy font-semibold">J</div>
+                            <div>
+                                <div class="font-medium text-gray-900">Jessica T.</div>
+                                <div class="text-sm text-gray-500">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="page-products" class="page-section hidden pt-20">
+        <div class="bg-gradient-to-b from-burgundy/5 to-transparent py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="font-serif text-5xl text-burgundy mb-4">Our Collection</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Discover our range of premium hair care essentials, crafted with nature's most powerful ingredients</p>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-burgundy bg-burgundy text-white text-sm uppercase tracking-widest transition-all" onclick="filterProducts('all')">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-stone-300 text-gray-600 hover:border-burgundy hover:text-burgundy text-sm uppercase tracking-widest transition-all" onclick="filterProducts('oils')">Hair Oils</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-stone-300 text-gray-600 hover:border-burgundy hover:text-burgundy text-sm uppercase tracking-widest transition-all" onclick="filterProducts('styling')">Styling</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-stone-300 text-gray-600 hover:border-burgundy hover:text-burgundy text-sm uppercase tracking-widest transition-all" onclick="filterProducts('sets')">Gift Sets</button>
+            </div>
+            
+            <!-- Product Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card group bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-100" data-category="oils">
+                    <div class="aspect-square bg-gradient-to-br from-amber-900 via-burgundy to-burgundy-dark relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="droplet" class="w-24 h-24 text-white/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-gold text-white px-3 py-1 rounded-full text-xs uppercase tracking-wider">Bestseller</div>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <button onclick="addToCart('easypouss', 'EASYPOUSS Hair Oil', 49)" class="bg-white text-burgundy px-6 py-3 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-burgundy mb-2">EASYPOUSS Hair Oil</h3>
+                        <p class="text-gray-600 text-sm mb-4">Miracle blend for growth & repair</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-medium text-gray-900">$49.00</span>
+                            <button onclick="addToCart('easypouss', 'EASYPOUSS Hair Oil', 49)" class="text-burgundy hover:bg-burgundy hover:text-white p-2 rounded-full transition-colors">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-100" data-category="styling">
+                    <div class="aspect-square bg-gradient-to-br from-pink-200 to-pink-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="pen-tool" class="w-24 h-24 text-burgundy/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-burgundy text-white px-3 py-1 rounded-full text-xs uppercase tracking-wider">New</div>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <button onclick="addToCart('fixme', 'Fix Me Styling Stick', 28)" class="bg-white text-burgundy px-6 py-3 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-burgundy mb-2">Fix Me Styling Stick</h3>
+                        <p class="text-gray-600 text-sm mb-4">Tame flyaways & perfect edges</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-medium text-gray-900">$28.00</span>
+                            <button onclick="addToCart('fixme', 'Fix Me Styling Stick', 28)" class="text-burgundy hover:bg-burgundy hover:text-white p-2 rounded-full transition-colors">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-100" data-category="oils">
+                    <div class="aspect-square bg-gradient-to-br from-amber-800 to-amber-950 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="moon" class="w-24 h-24 text-white/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <button onclick="addToCart('night', 'Overnight Repair Elixir', 65)" class="bg-white text-burgundy px-6 py-3 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-burgundy mb-2">Overnight Repair Elixir</h3>
+                        <p class="text-gray-600 text-sm mb-4">Intensive night treatment</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-medium text-gray-900">$65.00</span>
+                            <button onclick="addToCart('night', 'Overnight Repair Elixir', 65)" class="text-burgundy hover:bg-burgundy hover:text-white p-2 rounded-full transition-colors">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-100" data-category="sets">
+                    <div class="aspect-square bg-gradient-to-br from-rose-100 to-pink-50 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="gift" class="w-24 h-24 text-burgundy/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-gold text-white px-3 py-1 rounded-full text-xs uppercase tracking-wider">Save 20%</div>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <button onclick="addToCart('ritual', 'The Complete Ritual Set', 89)" class="bg-white text-burgundy px-6 py-3 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-burgundy mb-2">The Complete Ritual Set</h3>
+                        <p class="text-gray-600 text-sm mb-4">Oil + Styling Stick + Comb</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-medium text-gray-900">$89.00</span>
+                            <span class="text-sm text-gray-400 line-through">$112.00</span>
+                            <button onclick="addToCart('ritual', 'The Complete Ritual Set', 89)" class="text-burgundy hover:bg-burgundy hover:text-white p-2 rounded-full transition-colors">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card group bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-100" data-category="oils">
+                    <div class="aspect-square bg-gradient-to-br from-yellow-600 to-amber-800 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="sun" class="w-24 h-24 text-white/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <button onclick="addToCart('argan', 'Pure Aran Gold Oil', 55)" class="bg-white text-burgundy px-6 py-3 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-burgundy mb-2">Pure Argan Gold Oil</h3>
+                        <p class="text-gray-600 text-sm mb-4">Single-origin Moroccan argan</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-medium text-gray-900">$55.00</span>
+                            <button onclick="addToCart('argan', 'Pure Argan Gold Oil', 55)" class="text-burgundy hover:bg-burgundy hover:text-white p-2 rounded-full transition-colors">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card group bg-white rounded-3xl overflow-hidden shadow-lg border border-stone-100" data-category="sets">
+                    <div class="aspect-square bg-gradient-to-br from-stone-200 to-stone-300 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="heart" class="w-24 h-24 text-burgundy/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-burgundy text-white px-3 py-1 rounded-full text-xs uppercase tracking-wider">Limited</div>
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <button onclick="addToCart('travel', 'Travel Essentials Kit', 35)" class="bg-white text-burgundy px-6 py-3 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                Quick Add
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-burgundy mb-2">Travel Essentials Kit</h3>
+                        <p class="text-gray-600 text-sm mb-4">Mini sizes for on-the-go care</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-medium text-gray-900">$35.00</span>
+                            <button onclick="addToCart('travel', 'Travel Essentials Kit', 35)" class="text-burgundy hover:bg-burgundy hover:text-white p-2 rounded-full transition-colors">
+                                <i data-lucide="plus" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BENEFITS PAGE -->
+    <div id="page-benefits" class="page-section hidden pt-20">
+        <div class="bg-burgundy text-white py-24 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,_rgba(255,255,255,0.1)_0%,_transparent_50%)]"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <h1 class="font-serif text-5xl md:text-6xl mb-6">The Science of Beautiful Hair</h1>
+                <p class="text-xl text-white/80 max-w-3xl mx-auto">Four transformative benefits powered by nature's most potent botanicals</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <!-- Benefit 1 -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="order-2 lg:order-1">
+                    <div class="inline-block px-4 py-2 bg-burgundy/10 text-burgundy rounded-full text-sm uppercase tracking-widest mb-6">Benefit 01</div>
+                    <h2 class="font-serif text-4xl text-gray-900 mb-6">Deep Nourishment & Repair</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Our molecularly lightweight formula penetrates the hair shaft rather than sitting on top. 
+                        Rich in omega fatty acids and vitamin E, it reconstructs damaged keratin bonds from within, 
+                        restoring elasticity to brittle strands and preventing split ends before they start.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Repairs chemical & heat damage
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Restores natural moisture balance
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Strengthens hair fiber by 40%
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 lg:order-2 relative">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-amber-100 to-rose-100 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23722F37\' fill-opacity=\'0.05\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+                        <i data-lucide="sparkles" class="w-32 h-32 text-burgundy/20"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-green-100 to-emerald-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23722F37\' fill-opacity=\'0.05\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+                        <i data-lucide="trending-up" class="w-32 h-32 text-burgundy/20"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="inline-block px-4 py-2 bg-burgundy/10 text-burgundy rounded-full text-sm uppercase tracking-widest mb-6">Benefit 02</div>
+                    <h2 class="font-serif text-4xl text-gray-900 mb-6">Accelerated Hair Growth</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Stimulates dormant follicles and improves microcirculation to the scalp. 
+                        Our unique blend of castor oil and rosemary extract has been shown to increase 
+                        hair density by up to 22% in clinical studies, while reducing shedding significantly.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Stimulates blood flow to follicles
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Extends the anagen (growth) phase
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Reduces hair loss by up to 60%
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Benefit 3 -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="order-2 lg:order-1">
+                    <div class="inline-block px-4 py-2 bg-burgundy/10 text-burgundy rounded-full text-sm uppercase tracking-widest mb-6">Benefit 03</div>
+                    <h2 class="font-serif text-4xl text-gray-900 mb-6">Advanced Thermal Protection</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Creates an invisible shield around each strand that withstands temperatures up to 450°F (232°C). 
+                        The silicone-free formula uses plant-based polymers that flex with heat rather than melting, 
+                        preventing the protein degradation that leads to breakage.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Protects against heat styling tools
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Shields from UV radiation
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Prevents color fading
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 lg:order-2 relative">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-orange-100 to-amber-50 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23722F37\' fill-opacity=\'0.05\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+                        <i data-lucide="shield" class="w-32 h-32 text-burgundy/20"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefit 4 -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-yellow-100 to-gold/20 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23722F37\' fill-opacity=\'0.05\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+                        <i data-lucide="sun" class="w-32 h-32 text-burgundy/20"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="inline-block px-4 py-2 bg-burgundy/10 text-burgundy rounded-full text-sm uppercase tracking-widest mb-6">Benefit 04</div>
+                    <h2 class="font-serif text-4xl text-gray-900 mb-6">Radiant, Weightless Shine</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Enhances your hair's natural light reflection without the greasy residue of traditional oils. 
+                        Our formula aligns cuticles and fills surface irregularities, creating a mirror-like finish 
+                        that moves with your hair and lasts until your next wash.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Non-greasy, lightweight finish
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Seals cuticles for smooth texture
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-burgundy"></i>
+                            Long-lasting luminosity
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ingredients Section -->
+        <div class="bg-stone-50 py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="font-serif text-4xl text-center text-burgundy mb-16">Key Ingredients</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg text-center">
+                        <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="tree-pine" class="w-10 h-10 text-amber-700"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-burgundy mb-3">Organic Argan Oil</h3>
+                        <p class="text-gray-600 text-sm">Moroccan gold rich in vitamin E and essential fatty acids for deep hydration</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-lg text-center">
+                        <div class="w-20 h-20 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="leaf" class="w-10 h-10 text-green-700"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-burgundy mb-3">Jojoba Oil</h3>
+                        <p class="text-gray-600 text-sm">Mimics natural sebum to balance scalp oil production without clogging pores</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-lg text-center">
+                        <div class="w-20 h-20 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                            <i data-lucide="flower-2" class="w-10 h-10 text-purple-700"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-burgundy mb-3">Castor Oil</h3>
+                        <p class="text-gray-600 text-sm">High ricinoleic acid content promotes circulation and accelerates growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPPORT PAGE -->
+    <div id="page-support" class="page-section hidden pt-20">
+        <div class="bg-gradient-to-b from-burgundy/5 to-transparent py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="font-serif text-5xl text-burgundy mb-4">How Can We Help?</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our dedicated team is here to support your hair journey every step of the way</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 mx-auto bg-burgundy/10 rounded-full flex items-center justify-center mb-6 text-burgundy">
+                        <i data-lucide="message-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Live Chat</h3>
+                    <p class="text-gray-600 text-sm mb-4">Get instant answers from our beauty experts</p>
+                    <button onclick="toggleChat()" class="text-burgundy font-medium text-sm uppercase tracking-wider hover:underline">Start Chat</button>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 mx-auto bg-burgundy/10 rounded-full flex items-center justify-center mb-6 text-burgundy">
+                        <i data-lucide="mail" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Email Support</h3>
+                    <p class="text-gray-600 text-sm mb-4">Response within 24 hours guaranteed</p>
+                    <a href="mailto:support@saraht.cosmetics" class="text-burgundy font-medium text-sm uppercase tracking-wider hover:underline">Send Email</a>
+                </div>
+                
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100 text-center hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 mx-auto bg-burgundy/10 rounded-full flex items-center justify-center mb-6 text-burgundy">
+                        <i data-lucide="book-open" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl text-burgundy mb-3">Hair Guide</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tips and tutorials for optimal results</p>
+                    <button onclick="showPage('benefits')" class="text-burgundy font-medium text-sm uppercase tracking-wider hover:underline">Read Guide</button>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="max-w-3xl mx-auto">
+                <h2 class="font-serif text-3xl text-center text-burgundy mb-12">Frequently Asked Questions</h2>
+                
+                <div class="space-y-4" id="faq-container">
+                    <div class="faq-item bg-white rounded-2xl shadow-md border border-stone-100 overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                            <span class="font-medium text-gray-900">How often should I use the hair oil?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-burgundy transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                            For best results, use 2-3 times per week. Apply to damp hair before styling for protection, or as an overnight treatment for deep repair. Adjust frequency based on your hair's needs.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item bg-white rounded-2xl shadow-md border border-stone-100 overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                            <span class="font-medium text-gray-900">Is it suitable for all hair types?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-burgundy transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                            Yes! Our formula is designed for all hair types—straight, wavy, curly, and coily. The lightweight texture won't weigh down fine hair, while providing enough nourishment for thick or coarse textures.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item bg-white rounded-2xl shadow-md border border-stone-100 overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                            <span class="font-medium text-gray-900">How long until I see results?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-burgundy transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                            Most customers notice improved softness and shine immediately. Growth and repair results typically become visible after 3-4 weeks of consistent use, with optimal results at 3 months.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item bg-white rounded-2xl shadow-md border border-stone-100 overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                            <span class="font-medium text-gray-900">What is your return policy?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-burgundy transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                            We offer a 30-day satisfaction guarantee. If you're not completely happy with your purchase, contact us for a full refund or exchange—no questions asked.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item bg-white rounded-2xl shadow-md border border-stone-100 overflow-hidden">
+                        <button class="faq-toggle w-full px-6 py-4 flex items-center justify-between text-left" onclick="toggleFaq(this)">
+                            <span class="font-medium text-gray-900">Do you ship internationally?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-burgundy transition-transform"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-gray-600">
+                            Yes, we ship worldwide! Standard shipping is free for orders over $50. Delivery times vary by location: 3-5 days domestically, 7-14 days internationally.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="mt-24 max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-stone-100">
+                <h2 class="font-serif text-3xl text-center text-burgundy mb-8">Send Us a Message</h2>
+                <form onsubmit="handleSupportSubmit(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 outline-none transition-all" placeholder="Sarah">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 outline-none transition-all" placeholder="Thompson">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 outline-none transition-all" placeholder="sarah@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Topic</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 outline-none transition-all">
+                            <option>Product Question</option>
+                            <option>Order Status</option>
+                            <option>Returns & Exchanges</option>
+                            <option>Hair Consultation</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                        <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-stone-300 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 outline-none transition-all resize-none" placeholder="How can we help you today?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-primary text-white py-4 rounded-full font-medium uppercase tracking-widest text-sm">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="page-about" class="page-section hidden pt-20">
+        <div class="relative bg-burgundy text-white py-32 overflow-hidden">
+            <div class="absolute inset-0 opacity-20">
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <h1 class="font-serif text-5xl md:text-7xl mb-6">Our Story</h1>
+                <p class="text-xl text-white/80 max-w-3xl mx-auto">Born from a passion for authentic beauty and natural wellness</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-stone-200 to-stone-300 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center p-12">
+                                <div class="w-32 h-32 mx-auto bg-burgundy rounded-full flex items-center justify-center mb-6 shadow-2xl">
+                                    <span class="font-serif text-4xl text-white font-bold">S.T</span>
+                                </div>
+                                <p class="font-serif text-2xl text-burgundy">SARAH.T</p>
+                                <p class="text-gray-600 uppercase tracking-widest text-sm mt-2">Est. 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h2 class="font-serif text-4xl text-gray-900">The Beginning</h2>
+                    <p class="text-lg
